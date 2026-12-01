@@ -1,7 +1,8 @@
 # terraform-labs
 
-
-> learning terraform with my mentor — all projects listed below. click 👁️ to open the folder.  
+a hands-on collection of reusable aws terraform modules, multi-environment infrastructure deployments (`dev`, `qa`, `uat`, `prod`), and foundational labs.  
+covers core aws building blocks including vpc networking, ec2 compute, s3 storage, rds postgresql, dynamodb, iam, security groups, route 53 dns, and lambda-based ec2 scheduling.  
+click 👁️ in the tables below to open each folder.
 
 ---
 
@@ -19,7 +20,7 @@
 | 8 | security | reusable vpc security group module allowing ssh, http, https, and icmp ingress with all outbound traffic | [👁️](./modules/security/) |
 | 9 | DNS | reusable route53 module creating a hosted zone and configurable dns records (record type, ttl, values) | [👁️](./modules/DNS/) |
 | 10 | ec2-start-stop | automated ec2 scheduler using python 3.12 lambda functions, iam permissions, and eventbridge cron rules | [👁️](./modules/ec2-start-stop/) |
-| 11 | aws-vpc-s3-endpoints | vpc module with s3 gateway endpoints for private s3 access without routing traffic over the internet | [👁️](./modules/aws-vpc-s3-endpoints/) |
+| 11 | aws-vpc-s3-endpoints | vpc module with s3 gateway endpoints for private s3 access without routing traffic over the internet | [👁️](https://github.com/VishalSyntax/terraform-labs/tree/day-12/modules/aws-vpc-s3-endpoints) |
 
 ---
 
@@ -37,8 +38,8 @@
 | 8 | security | deploys vpc security groups permitting ssh, http, https, and icmp ingress for a configurable cidr | dev, qa, uat, prod | [👁️](./environments/security/) | [🏗️](./modules/security/arch.png) |
 | 9 | DNS | deploys route53 hosted zones and dns `A` records for environment-specific subdomains | dev, qa, uat, prod | [👁️](./environments/DNS/) | [🏗️](./modules/DNS/arch.png) |
 | 10 | ec2-start-stop | deploys scheduled lambda + eventbridge cron rules to automatically start and stop target ec2 instances | dev, qa, uat, prod | [👁️](./environments/ec2-start-stop/) | [🏗️](./modules/aws-alb-asg-lt/arch.png) |
-| 11 | vpc-Peering | deploys vpc peering connections and route updates to enable private cross-vpc networking | dev, qa, uat, prod | [👁️](./environments/vpc-Peering/) | [🏗️](./modules/network/arch.png) |
-| 12 | aws-vpc-endpoints-demo | deploys gateway and interface vpc endpoints so private subnets can reach aws services without public internet | dev, qa, uat, prod | [👁️](./environments/aws-vpc-endpoints-demo/) | [🏗️](./modules/aws-vpc-s3-endpoints/arch.png) |
+| 11 | vpc-Peering | deploys vpc peering connections and route updates to enable private cross-vpc networking | dev, qa, uat, prod | [👁️](https://github.com/VishalSyntax/terraform-labs/tree/day-12/environments/vpc-Peering) | [🏗️](./modules/network/arch.png) |
+| 12 | aws-vpc-endpoints-demo | deploys gateway and interface vpc endpoints so private subnets can reach aws services without public internet | dev, qa, uat, prod | [👁️](https://github.com/VishalSyntax/terraform-labs/tree/day-12/environments/aws-vpc-endpoints-demo) | [🏗️](./modules/aws-vpc-s3-endpoints/arch.png) |
 
 ---
 
