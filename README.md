@@ -9,17 +9,17 @@
 
 | # | module | what it does | view |
 |---|--------|--------------|------|
-| 1 | Compute | reusable ec2 module | [👁️](./modules/Compute/) |
-| 2 | network | vpc, subnets, igw, nat, route tables, sg, endpoints | [👁️](./modules/network/) |
-| 3 | Networking | alternate vpc/networking module | [👁️](./modules/Networking/) |
-| 4 | Storage | s3 bucket module | [👁️](./modules/Storage/) |
-| 5 | aws-alb-asg-lt | alb + auto scaling group + launch template | [👁️](./modules/aws-alb-asg-lt/) |
-| 6 | database | rds (postgresql) + dynamodb module | [👁️](./modules/database/) |
-| 7 | iam | iam roles, policies module | [👁️](./modules/iam/) |
-| 8 | security | security groups module | [👁️](./modules/security/) |
-| 9 | DNS | route53 dns module | [👁️](./modules/DNS/) |
-| 10 | ec2-start-stop | lambda + eventbridge ec2 scheduler | [👁️](./modules/ec2-start-stop/) |
-| 11 | aws-vpc-s3-endpoints | vpc with s3 gateway endpoints | [👁️](./modules/aws-vpc-s3-endpoints/) |
+| 1 | Compute | reusable ec2 module layout for provisioning compute instances with configurable ami, instance type, and networking | [👁️](./modules/Compute/) |
+| 2 | network | modular vpc networking stack composing vpc, public/private subnets, internet gateway, nat gateway, and route tables | [👁️](./modules/network/) |
+| 3 | Networking | standalone vpc module with configurable cidr and dns settings, plus a legacy multi-subnet vpc template in VPC-old | [👁️](./modules/Networking/) |
+| 4 | Storage | reusable s3 bucket module creating named buckets with environment and custom tags | [👁️](./modules/Storage/) |
+| 5 | aws-alb-asg-lt | module scaffold for an application load balancer, auto scaling group, and launch template setup | [👁️](./modules/aws-alb-asg-lt/) |
+| 6 | database | database modules for encrypted rds postgresql (subnet/parameter groups, sg, cloudwatch logs) and dynamodb tables | [👁️](./modules/database/) |
+| 7 | iam | reusable iam module creating an assumable service role, a custom json policy, and their policy attachment | [👁️](./modules/iam/) |
+| 8 | security | reusable vpc security group module allowing ssh, http, https, and icmp ingress with all outbound traffic | [👁️](./modules/security/) |
+| 9 | DNS | reusable route53 module creating a hosted zone and configurable dns records (record type, ttl, values) | [👁️](./modules/DNS/) |
+| 10 | ec2-start-stop | automated ec2 scheduler using python 3.12 lambda functions, iam permissions, and eventbridge cron rules | [👁️](./modules/ec2-start-stop/) |
+| 11 | aws-vpc-s3-endpoints | vpc module with s3 gateway endpoints for private s3 access without routing traffic over the internet | [👁️](./modules/aws-vpc-s3-endpoints/) |
 
 ---
 
@@ -27,18 +27,18 @@
 
 | # | project | what it deploys | environments | view | arch |
 |---|---------|-----------------|--------------|------|------|
-| 1 | Compute/EC2 | ec2 instances using compute module | dev | [👁️](./environments/Compute/) | [🏗️](./modules/Compute/arch.png) |
-| 2 | network/vpc | full vpc networking stack | dev | [👁️](./environments/network/) | [🏗️](./modules/network/arch.png) |
-| 3 | Networking/VPC | alternate vpc setup | dev | [👁️](./environments/Networking/) | [🏗️](./modules/Networking/arch.png) |
-| 4 | Storage/S3 | s3 buckets | dev, qa, uat, prod | [👁️](./environments/Storage/) | [🏗️](./modules/Storage/arch.png) |
-| 5 | database/sql/postgracesql | rds postgresql | dev, qa, uat, prod | [👁️](./environments/database/sql/postgracesql/) | [🏗️](./modules/database/arch.png) |
-| 6 | database/nosql/dynmodn | dynamodb table | dev, qa, uat, prod | [👁️](./environments/database/nosql/dynmodn/) | [🏗️](./modules/database/arch.png) |
-| 7 | iam | iam users, roles, policies | dev, qa, uat, prod | [👁️](./environments/iam/) | [🏗️](./modules/iam/arch.png) |
-| 8 | security | security group configurations | dev, qa, uat, prod | [👁️](./environments/security/) | [🏗️](./modules/security/arch.png) |
-| 9 | DNS | route53 hosted zones and records | dev, qa, uat, prod | [👁️](./environments/DNS/) | [🏗️](./modules/DNS/arch.png) |
-| 10 | ec2-start-stop | ec2 lifecycle management | dev, qa, uat, prod | [👁️](./environments/ec2-start-stop/) | [🏗️](./modules/aws-alb-asg-lt/arch.png) |
-| 11 | vpc-Peering | vpc peering between two vpcs | dev, qa, uat, prod | [👁️](./environments/vpc-Peering/) | [🏗️](./modules/network/arch.png) |
-| 12 | aws-vpc-endpoints-demo | vpc endpoints (gateway/interface) | dev, qa, uat, prod | [👁️](./environments/aws-vpc-endpoints-demo/) | [🏗️](./modules/aws-vpc-s3-endpoints/arch.png) |
+| 1 | Compute/EC2 | deploys dev ec2 instances with the compute module, remote-state vpc subnet lookup, and a tls/http/ssh/icmp security group | dev | [👁️](./environments/Compute/) | [🏗️](./modules/Compute/arch.png) |
+| 2 | network/vpc | deploys a 3-az dev vpc (`10.0.0.0/16`) with public and private subnets, internet gateway, nat gateway, and route tables | dev | [👁️](./environments/network/) | [🏗️](./modules/network/arch.png) |
+| 3 | Networking/VPC | deploys the dev networking/vpc environment configuration (currently wired to the s3 storage module) | dev | [👁️](./environments/Networking/) | [🏗️](./modules/Networking/arch.png) |
+| 4 | Storage/S3 | deploys environment-tagged amazon s3 buckets across dev, qa, uat, and prod using the storage module | dev, qa, uat, prod | [👁️](./environments/Storage/) | [🏗️](./modules/Storage/arch.png) |
+| 5 | database/sql/postgracesql | deploys encrypted rds postgresql instances with gp3 storage, kms encryption, remote-state vpc, and cloudwatch logs | dev, qa, uat, prod | [👁️](./environments/database/sql/postgracesql/) | [🏗️](./modules/database/arch.png) |
+| 6 | database/nosql/dynmodn | deploys provisioned dynamodb tables with configurable hash and range keys across environments | dev, qa, uat, prod | [👁️](./environments/database/nosql/dynmodn/) | [🏗️](./modules/database/arch.png) |
+| 7 | iam | deploys service-assumable iam roles with custom s3-scoped policies and role-policy attachments | dev, qa, uat, prod | [👁️](./environments/iam/) | [🏗️](./modules/iam/arch.png) |
+| 8 | security | deploys vpc security groups permitting ssh, http, https, and icmp ingress for a configurable cidr | dev, qa, uat, prod | [👁️](./environments/security/) | [🏗️](./modules/security/arch.png) |
+| 9 | DNS | deploys route53 hosted zones and dns `A` records for environment-specific subdomains | dev, qa, uat, prod | [👁️](./environments/DNS/) | [🏗️](./modules/DNS/arch.png) |
+| 10 | ec2-start-stop | deploys scheduled lambda + eventbridge cron rules to automatically start and stop target ec2 instances | dev, qa, uat, prod | [👁️](./environments/ec2-start-stop/) | [🏗️](./modules/aws-alb-asg-lt/arch.png) |
+| 11 | vpc-Peering | deploys vpc peering connections and route updates to enable private cross-vpc networking | dev, qa, uat, prod | [👁️](./environments/vpc-Peering/) | [🏗️](./modules/network/arch.png) |
+| 12 | aws-vpc-endpoints-demo | deploys gateway and interface vpc endpoints so private subnets can reach aws services without public internet | dev, qa, uat, prod | [👁️](./environments/aws-vpc-endpoints-demo/) | [🏗️](./modules/aws-vpc-s3-endpoints/arch.png) |
 
 ---
 
